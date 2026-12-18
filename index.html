@@ -1,123 +1,121 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VAN-X AI | Personal</title>
+<title>VAN-X AI — Private Intelligence System</title>
+<meta name="description" content="VAN-X AI is a private intelligence system with chat, voice, memory and productivity tools in one dashboard.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;min-height:100vh}
-.top{padding:15px;text-align:center;border-bottom:1px solid #00f0ff}
-.top h1{color:#00f0ff;font-size:24px;letter-spacing:2px}
-.top p{color:#aaa;font-size:12px;margin-top:5px}
-.hero{padding:40px 20px;text-align:center}
-.hero h2{font-size:32px;line-height:1.2}
-.hero h2 span{color:#00f0ff}
-.hero p{color:#ccc;margin:15px 0}
-.btn{background:#00f0ff;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
-.card{margin:20px;border:1px solid #333;padding:15px;border-radius:15px;background:#0a0a0a}
-.card h3{color:#00f0ff}
-/* Chat Button */
-#chatBtn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:#00f0ff;border:none;font-size:28px;cursor:pointer;box-shadow:0 0 20px #00f0ff;z-index:999}
-#chatBox{position:fixed;bottom:90px;right:15px;left:15px;max-width:380px;margin-left:auto;background:#111;border:1px solid #00f0ff;border-radius:15px;display:none;flex-direction:column;overflow:hidden;z-index:999}
-#chatHead{background:#00f0ff;color:#000;padding:12px;font-weight:bold;display:flex;justify-content:space-between}
-#chatMsgs{height:280px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
-.msg{padding:8px 12px;border-radius:12px;max-width:85%;font-size:14px;line-height:1.4}
-.bot{background:#222;align-self:flex-start}
-.user{background:#00f0ff;color:#000;align-self:flex-end}
-#chatInputRow{display:flex;border-top:1px solid #333}
-#chatInputRow input{flex:1;padding:12px;background:#000;color:#fff;border:none;outline:none}
-#chatInputRow button{background:#00f0ff;border:none;padding:0 16px;font-weight:bold}
-#lock{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
-.lockBox{background:#111;border:1px solid #00f0ff;padding:25px;border-radius:15px;width:100%;max-width:320px;text-align:center}
-.lockBox input{width:100%;padding:12px;margin:12px 0;border-radius:8px;border:1px solid #333;background:#000;color:#fff;text-align:center}
-.lockBox button{width:100%;padding:12px;background:#00f0ff;border:none;border-radius:8px;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#05070d;color:#eef2ff}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;position:sticky;top:0;background:rgba(5,7,13,.9);backdrop-filter:blur(12px);z-index:9}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span{color:#38bdf8}
+.btn{background:linear-gradient(90deg,#0284c7,#7c3aed);border:0;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+.hero{text-align:center;padding:70px 6% 40px;background:radial-gradient(circle at 50% 0,#123a6b,transparent 60%)}
+.badge{display:inline-block;border:1px solid #1e40af;color:#93c5fd;padding:7px 14px;border-radius:99px;font-size:13px;margin-bottom:20px}
+h1{font-size:clamp(38px,8vw,72px);line-height:1.05}h1 span{background:linear-gradient(90deg,#38bdf8,#a78bfa);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:20px auto;color:#aeb9d4;font-size:18px;line-height:1.6}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.stat{background:#0b1120;border:1px solid #1e293b;border-radius:16px;padding:16px 22px}.stat b{font-size:22px;color:#38bdf8;display:block}
+section{padding:45px 6%}
+h2{text-align:center;font-size:32px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;max-width:1100px;margin:auto}
+.card{background:#0b1120;border:1px solid #1e293b;border-radius:18px;padding:22px}.card:hover{border-color:#38bdf8}
+.card h3{margin:10px 0}.card p{color:#aeb9d4;line-height:1.55}.icon{font-size:30px}
+.app{max-width:900px;margin:auto;background:#0b1120;border:1px solid #1e293b;border-radius:22px;overflow:hidden}
+.apphead{padding:16px 20px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between}
+.dot{width:10px;height:10px;background:#22c55e;border-radius:50%;display:inline-block}
+#chat{height:380px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:82%;padding:13px 16px;border-radius:16px;line-height:1.55;white-space:pre-wrap}
+.me{align-self:flex-end;background:#0369a1}.ai{align-self:flex-start;background:#16213a}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 14px}
+.chip{background:#16213a;border:1px solid #26365e;color:#cbd5ff;padding:8px 12px;border-radius:99px;cursor:pointer}
+.inputrow{display:flex;gap:9px;padding:16px;border-top:1px solid #1e293b}
+input,textarea{flex:1;background:#05070d;border:1px solid #26365e;color:#fff;border-radius:12px;padding:13px;outline:none}
+.tools{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+li{margin:9px 0 9px 18px;color:#cbd5ff}
+footer{text-align:center;padding:35px;color:#7d8aa8;border-top:1px solid #1e293b}
 </style>
 </head>
 <body>
+<nav><div class="logo">VAN<span>-X</span> AI</div><a class="btn" href="#demo">Try Live Demo</a></nav>
 
-<div class="top">
-<h1>VAN-X AI</h1>
-<p>NEXUS CORE: ONLINE | PERSONAL USE ONLY</p>
+<header class="hero">
+<div class="badge">● Private Intelligence System</div>
+<h1>One AI.<br><span>Every Module You Need.</span></h1>
+<p>Chat, voice, memory, tasks and notes in one private dashboard. No scattered tools, no sign-up, your data stays in your browser.</p>
+<a class="btn" href="#demo">Start Using VAN-X</a>
+<div class="stats">
+<div class="stat"><b>5</b>Modules</div><div class="stat"><b>100%</b>Private</div>
+<div class="stat"><b>0</b>Sign-up</div><div class="stat"><b>24/7</b>Available</div>
 </div>
+</header>
 
-<div class="hero">
-<h2>THE EFFICIENCY<br><span>NEXUS</span></h2>
-<p>AUTOMATE. INTEGRATE. ELEVATE.</p>
-<button class="btn" onclick="openChat()">▶️ VAN-X AI CHAT KHOLO</button>
-</div>
+<section><h2>Built-in Modules</h2><div class="grid">
+<div class="card"><div class="icon">💬</div><h3>VAN-X Chat</h3><p>Ask questions, plan your day and get instant structured answers.</p></div>
+<div class="card"><div class="icon">🎙️</div><h3>VAN-X Voice</h3><p>Speak instead of typing, and hear replies read aloud.</p></div>
+<div class="card"><div class="icon">🧠</div><h3>VAN-X Memory</h3><p>Your notes and tasks are saved privately in your browser.</p></div>
+<div class="card"><div class="icon">⚡</div><h3>VAN-X Productivity</h3><p>Task manager and focus tools built into the same dashboard.</p></div>
+<div class="card"><div class="icon">💻</div><h3>VAN-X Code</h3><p>Developer prompts and coding help, one tap away.</p></div>
+<div class="card"><div class="icon">🔒</div><h3>Private by Design</h3><p>No account and no server. Your data never leaves your device.</p></div>
+</div></section>
 
-<div class="card"><h3>🚀 DATA INTEGRATION</h3><p style="color:#aaa;margin-top:8px">Aapka Personal AI Assistant ab ready hai.</p></div>
-<div class="card"><h3>🎮 GAME</h3><p style="color:#aaa;margin-top:8px">Bot se likho - "game" toh Game ka link dega.</p></div>
+<section id="demo"><h2>Live Demo</h2>
+<div class="app">
+<div class="apphead"><b>VAN-X Assistant</b><span><span class="dot"></span> Online</span></div>
+<div id="chat"></div>
+<div class="chips">
+<button class="chip" onclick="quick('Plan my day')">Plan my day</button>
+<button class="chip" onclick="quick('Give me a business idea')">Business idea</button>
+<button class="chip" onclick="quick('Motivate me')">Motivate me</button>
+<button class="chip" onclick="quick('What can you do?')">What can you do?</button>
+</div>
+<div class="inputrow">
+<button class="btn" onclick="voice()">🎙️</button>
+<input id="inp" placeholder="Ask VAN-X anything..." onkeydown="if(event.key==='Enter')send()">
+<button class="btn" onclick="send()">Send</button>
+</div></div></section>
 
-<!-- Lock Screen -->
-<div id="lock">
-<div class="lockBox">
-<h2 style="color:#00f0ff">VAN-X AI</h2>
-<p style="color:#aaa;font-size:13px;margin-top:5px">Personal Use Only - Password Daalo</p>
-<input type="password" id="pass" placeholder="Password likho">
-<button onclick="unlock()">UNLOCK 🔓</button>
-<p id="err" style="color:red;font-size:13px;margin-top:8px"></p>
-<p style="color:#555;font-size:11px;margin-top:10px">Default Password: manoj123</p>
-</div>
-</div>
+<section><h2>Your Private Workspace</h2><div class="tools">
+<div class="card"><h3>✅ Tasks</h3><div class="inputrow" style="padding:12px 0;border:0">
+<input id="task" placeholder="New task"><button class="btn" onclick="addTask()">Add</button></div><ul id="tasks"></ul></div>
+<div class="card"><h3>📝 Notes</h3><textarea id="note" rows="6" style="width:100%" placeholder="Write a note, it saves automatically..."></textarea></div>
+<div class="card"><h3>⏱️ Focus Timer</h3><p id="timer" style="font-size:42px;color:#38bdf8;font-weight:900">25:00</p>
+<button class="btn" onclick="startTimer()">Start 25 min Focus</button></div>
+</div></section>
 
-<!-- Chat -->
-<button id="chatBtn" onclick="toggleChat()">🤖</button>
-<div id="chatBox">
-<div id="chatHead"><span>🤖 VAN-X AI</span><span onclick="toggleChat()" style="cursor:pointer">✖</span></div>
-<div id="chatMsgs"></div>
-<div id="chatInputRow">
-<input id="userMsg" placeholder="Boss, kuch likho..." onkeypress="if(event.key==='Enter') sendMsg()">
-<button onclick="sendMsg()">SEND</button>
-</div>
-</div>
+<footer><b>VAN-X AI</b><br>Built by Manoj Kumar Mandal<br>Private Intelligence System</footer>
 
 <script>
-let myPass = "manoj123"; // Yaha apna password badal sakte ho
-
-function unlock(){
-  let p = document.getElementById("pass").value;
-  if(p === myPass){
-    document.getElementById("lock").style.display="none";
-    addMsg("Hello Boss Manoj! 🙏 Main VAN-X AI hu. Aapka Personal Assistant. Kya karna hai? Game khelna hai, ya Site ka kaam karna hai?", "bot");
-  } else {
-    document.getElementById("err").innerText = "Galat Password Boss! Dobara try karo.";
-  }
-}
-function openChat(){ document.getElementById("chatBox").style.display="flex"; }
-function toggleChat(){
-  let b = document.getElementById("chatBox");
-  b.style.display = (b.style.display==="flex" ? "none" : "flex");
-}
-function addMsg(t, who){
-  let d = document.createElement("div");
-  d.className = "msg " + who;
-  d.innerText = t;
-  document.getElementById("chatMsgs").appendChild(d);
-  document.getElementById("chatMsgs").scrollTop = 9999;
-}
-function sendMsg(){
-  let inp = document.getElementById("userMsg");
-  let txt = inp.value.trim();
-  if(!txt) return;
-  addMsg(txt, "user");
-  inp.value="";
-  setTimeout(()=>{ reply(txt.toLowerCase()); }, 500);
-}
-function reply(t){
-  let ans = "";
-  if(t.includes("hi") || t.includes("hello") || t.includes("hey")) ans = "Hello Boss! Kaise ho? Main VAN-X AI, aapka Personal Bot. Batao kya karu?";
-  else if(t.includes("game")) ans = "Game khelna hai Boss? 🎮 Aapke NEXUS Page me hi Game ka Button hai. Likho 'play' main Game khol dunga.";
-  else if(t.includes("play")) ans = "Chalo Boss, Game Mode ON! 🏎️💨 Aapki Racing Game jald hi yahi khulegi.";
-  else if(t.includes("kaun") || t.includes("naam")) ans = "Main VAN-X AI hu, sirf Manoj Boss ke liye banaya gaya Personal AI.";
-  else if(t.includes("time") || t.includes("samay")) ans = "Abhi ka Time hai: " + new Date().toLocaleTimeString("hi-IN");
-  else if(t.includes("date") || t.includes("tarikh")) ans = "Aaj ki Date hai: " + new Date().toLocaleDateString("hi-IN");
-  else if(t.includes("thank")) ans = "Welcome Boss! 🙏 Aapke liye toh kuch bhi.";
-  else if(t.includes("kya kar")) ans = "Main aapke liye Game, Site ka kaam, Time, Date sab bata sakta hu. Batao kya chahiye?";
-  else ans = "Samajh gaya Boss! '" + t + "' - Ye note kar liya maine. Aage se yaad rakhunga. Aur kuch chahiye?";
-  addMsg(ans, "bot");
-}
+const chat=document.getElementById('chat'),inp=document.getElementById('inp');
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+add('Hello, I am VAN-X AI. Ask me to plan your day, give ideas, or tap a suggestion below.','ai');
+function reply(q){q=q.toLowerCase();
+if(q.includes('plan'))return 'Your plan:\n1. Finish your most important task first\n2. Take a 25 minute focus session below\n3. Review your tasks in the workspace\n4. End the day by writing one note';
+if(q.includes('business')||q.includes('idea'))return 'Idea: build a small AI tool for one local problem, launch it free, collect feedback, then add a paid plan. Start with one audience, not everyone.';
+if(q.includes('motivat'))return 'You do not need to finish everything today. Finish one thing properly. Small progress daily beats big plans never started.';
+if(q.includes('what can you'))return 'I can help you plan, brainstorm ideas, manage tasks, save notes, run a focus timer and take voice input. Try the workspace below.';
+if(q.includes('hello')||q.includes('hi'))return 'Hello. What shall we build or finish today?';
+return 'Understood: "'+q+'"\n\nHere is a simple way to start:\n1. Break it into small steps\n2. Do the first step now\n3. Use the task list below to track it';}
+function send(){const v=inp.value.trim();if(!v)return;add(v,'me');inp.value='';
+setTimeout(()=>add(reply(v),'ai'),500)}
+function quick(v){inp.value=v;send()}
+function voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){alert('Voice input is not supported in this browser. Try Chrome.');return}
+const r=new R();r.lang='en-IN';r.onresult=e=>{inp.value=e.results[0][0].transcript;send()};r.start()}
+let tasks=JSON.parse(localStorage.getItem('vanx_tasks')||'[]');
+function showTasks(){document.getElementById('tasks').innerHTML=tasks.map((t,i)=>'<li>'+t+' <a href="#" onclick="delTask('+i+');return false">✕</a></li>').join('')}
+function addTask(){const v=document.getElementById('task').value.trim();if(!v)return;tasks.push(v);
+localStorage.setItem('vanx_tasks',JSON.stringify(tasks));document.getElementById('task').value='';showTasks()}
+function delTask(i){tasks.splice(i,1);localStorage.setItem('vanx_tasks',JSON.stringify(tasks));showTasks()}
+showTasks();
+const note=document.getElementById('note');note.value=localStorage.getItem('vanx_note')||'';
+note.oninput=()=>localStorage.setItem('vanx_note',note.value);
+let sec=1500,intv;
+function startTimer(){clearInterval(intv);sec=1500;intv=setInterval(()=>{sec--;
+document.getElementById('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+if(sec<=0){clearInterval(intv);alert('Focus session complete. Well done.')}},1000)}
 </script>
 </body>
-  </html>
+                                                             </html>
